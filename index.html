@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Master - Test Your Knowledge</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            900: '#14532d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass {
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-brand-500 selection:text-white" x-data="{ mobileMenuOpen: false }">
+
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md shadow-sm border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center gap-2 cursor-pointer">
+                    <div class="bg-brand-600 p-2.5 rounded-xl text-white shadow-md shadow-brand-500/20">
+                        <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-2xl font-bold tracking-tight text-slate-900">Quiz<span class="text-brand-600">Master</span></span>
+                </div>
+
+                <nav class="hidden md:flex items-center gap-8 font-medium text-slate-600">
+                    <a href="#" class="text-brand-600 transition">Home</a>
+                    <a href="#about" class="hover:text-brand-600 transition">About</a>
+                    <a href="#features" class="hover:text-brand-600 transition">Features</a>
+                    <a href="#contact" class="hover:text-brand-600 transition">Contact</a>
+                </nav>
+
+                <div class="hidden md:flex items-center gap-4">
+                    <a href="#" class="text-slate-700 hover:text-brand-600 font-medium transition px-4 py-2">Login</a>
+                    <a href="#" class="bg-brand-600 hover:bg-brand-700 text-white font-medium px-5 py-2.5 rounded-xl transition shadow-lg shadow-brand-600/10 hover:shadow-brand-600/20 transform hover:-translate-y-0.5">Register</a>
+                </div>
+
+                <div class="md:hidden">
+                    <button @click="mobileMenuOpen = !mobileMenuOpen" class="text-slate-700 focus:outline-none p-2 rounded-lg hover:bg-slate-100 transition">
+                        <i data-lucide="menu" class="w-6 h-6" x-show="!mobileMenuOpen"></i>
+                        <i data-lucide="x" class="w-6 h-6" x-show="mobileMenuOpen" style="display: none;"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div x-show="mobileMenuOpen" x-transition class="md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-3 shadow-xl" style="display: none;">
+            <a href="#" class="block px-3 py-2.5 rounded-xl font-medium text-brand-600 bg-brand-50">Home</a>
+            <a href="#about" @click="mobileMenuOpen = false" class="block px-3 py-2.5 rounded-xl font-medium text-slate-600 hover:bg-slate-50">About</a>
+            <a href="#features" @click="mobileMenuOpen = false" class="block px-3 py-2.5 rounded-xl font-medium text-slate-600 hover:bg-slate-50">Features</a>
+            <a href="#contact" @click="mobileMenuOpen = false" class="block px-3 py-2.5 rounded-xl font-medium text-slate-600 hover:bg-slate-50">Contact</a>
+            <div class="pt-4 border-t border-slate-100 flex flex-col gap-3">
+                <a href="#" class="text-center font-medium text-slate-700 py-2.5 rounded-xl hover:bg-slate-50 transition">Login</a>
+                <a href="#" class="text-center font-medium bg-brand-600 text-white py-2.5 rounded-xl shadow-md transition">Register</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="relative overflow-hidden bg-gradient-to-b from-brand-50 via-white to-white py-16 lg:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6 max-w-2xl mx-auto lg:mx-0">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-brand-100 text-brand-700 uppercase tracking-wider">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Empowering Young Minds
+                    </span>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                        Test Your Knowledge with <span class="text-brand-600">Interactive Quizzes</span>
+                    </h1>
+                    <p class="text-lg text-slate-600 leading-relaxed">
+                        Practice subject-wise quizzes for school students and improve your learning. Challenge yourself, track progress, and ace your exams!
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-2">
+                        <a href="#classes" class="inline-flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-semibold px-8 py-4 rounded-xl transition shadow-xl shadow-brand-600/20 transform hover:-translate-y-0.5">
+                            Start Quiz <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#subjects" class="inline-flex items-center justify-center bg-white hover:bg-slate-50 text-slate-800 font-semibold px-8 py-4 rounded-xl border border-slate-200 transition shadow-sm transform hover:-translate-y-0.5">
+                            Explore Subjects
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 flex justify-center relative">
+                    <div class="absolute inset-0 bg-brand-200/40 rounded-full filter blur-3xl w-72 h-72 mx-auto my-auto"></div>
+                    <div class="relative bg-white p-6 sm:p-8 rounded-3xl shadow-2xl border border-slate-100 max-w-md w-full animate-bounce-slow">
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="text-xs font-bold text-brand-600 bg-brand-50 px-2.5 py-1 rounded-md">Question 4 of 10</span>
+                            <span class="text-xs text-slate-400 flex items-center gap-1"><i data-lucide="timer" class="w-3.5 h-3.5 text-amber-500"></i> 45s left</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800 text-lg mb-4">Which planet is known as the Red Planet?</h4>
+                        <div class="space-y-2.5">
+                            <div class="p-3 border-2 border-slate-100 rounded-xl flex items-center gap-3 font-medium text-slate-600">
+                                <span class="w-6 h-6 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center text-xs">A</span> Venus
+                            </div>
+                            <div class="p-3 border-2 border-brand-500 bg-brand-50 rounded-xl flex items-center gap-3 font-medium text-brand-700">
+                                <span class="w-6 h-6 rounded-full bg-brand-600 text-white flex items-center justify-center text-xs"><i data-lucide="check" class="w-3.5 h-3.5"></i></span> Mars
+                            </div>
+                            <div class="p-3 border-2 border-slate-100 rounded-xl flex items-center gap-3 font-medium text-slate-600">
+                                <span class="w-6 h-6 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center text-xs">C</span> Jupiter
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="classes" class="py-20 bg-white scroll-mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">Select Your Academic Class</h2>
+                <p class="text-slate-500 text-lg">Choose your standard to filter out curated mock-tests built directly around your school curriculum.</p>
+            </div>
+            
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="group relative bg-slate-50 hover:bg-brand-600 p-8 rounded-2xl border border-slate-200/60 transition-all duration-300 hover:shadow-2xl hover:shadow-brand-600/20 transform hover:-translate-y-2 cursor-pointer flex flex-col justify-between min-h-[220px]">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-brand-100 text-brand-600 group-hover:bg-white/20 group-hover:text-white flex items-center justify-center mb-6 transition">
+                            <i data-lucide="book-open" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-900 group-hover:text-white transition">10th Standard</h3>
+                        <p class="text-slate-500 group-hover:text-brand-100 mt-2 transition">Board exam prep foundations with core chapter conceptual questions.</p>
+                    </div>
+                    <div class="mt-6 flex items-center gap-2 text-brand-600 group-hover:text-white font-semibold transition">
+                        Explore Quizzes <i data-lucide="chevron-right" class="w-4 h-4 transform group-hover:translate-x-1 transition"></i>
+                    </div>
+                </div>
+
+                <div class="group relative bg-slate-50 hover:bg-brand-600 p-8 rounded-2xl border border-slate-200/60 transition-all duration-300 hover:shadow-2xl hover:shadow-brand-600/20 transform hover:-translate-y-2 cursor-pointer flex flex-col justify-between min-h-[220px]">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-brand-100 text-brand-600 group-hover:bg-white/20 group-hover:text-white flex items-center justify-center mb-6 transition">
+                            <i data-lucide="library" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-900 group-hover:text-white transition">11th Standard</h3>
+                        <p class="text-slate-500 group-hover:text-brand-100 mt-2 transition">Advanced streamline subjects setup designed for deep learning dives.</p>
+                    </div>
+                    <div class="mt-6 flex items-center gap-2 text-brand-600 group-hover:text-white font-semibold transition">
+                        Explore Quizzes <i data-lucide="chevron-right" class="w-4 h-4 transform group-hover:translate-x-1 transition"></i>
+                    </div>
+                </div>
+
+                <div class="group relative bg-slate-50 hover:bg-brand-600 p-8 rounded-2xl border border-slate-200/60 transition-all duration-300 hover:shadow-2xl hover:shadow-brand-600/20 transform hover:-translate-y-2 cursor-pointer flex flex-col justify-between min-h-[220px]">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-brand-100 text-brand-600 group-hover:bg-white/20 group-hover:text-white flex items-center justify-center mb-6 transition">
+                            <i data-lucide="award" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-900 group-hover:text-white transition">12th Standard</h3>
+                        <p class="text-slate-500 group-hover:text-brand-100 mt-2 transition">Final boards & competitive competitive entrance patterns simulations.</p>
+                    </div>
+                    <div class="mt-6 flex items-center gap-2 text-brand-600 group-hover:text-white font-semibold transition">
+                        Explore Quizzes <i data-lucide="chevron-right" class="w-4 h-4 transform group-hover:translate-x-1 transition"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="subjects" class="py-20 bg-slate-50 scroll-mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">Explore Subject Categories</h2>
+                <p class="text-slate-500 text-lg">Pick a domain to immediately access thousands of multi-tier interactive modular questionnaires.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-6">
+                <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition duration-300 text-center flex flex-col items-center">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4">
+                        <i data-lucide="binary" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-900 text-lg mb-1">Mathematics</h4>
+                    <p class="text-slate-500 text-sm">Algebra, Geometry, Calculus matrices.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition duration-300 text-center flex flex-col items-center">
+                    <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-4">
+                        <i data-lucide="atom" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-900 text-lg mb-1">Science</h4>
+                    <p class="text-slate-500 text-sm">Physics laws, Chemistry equations.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition duration-300 text-center flex flex-col items-center">
+                    <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-4">
+                        <i data-lucide="globe" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-900 text-lg mb-1">Social Studies</h4>
+                    <p class="text-slate-500 text-sm">History timelines & Geography maps.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition duration-300 text-center flex flex-col items-center">
+                    <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center mb-4">
+                        <i data-lucide="languages" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-900 text-lg mb-1">English</h4>
+                    <p class="text-slate-500 text-sm">Grammar structure & literary works.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition duration-300 text-center flex flex-col items-center">
+                    <div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center mb-4">
+                        <i data-lucide="pen-tool" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-900 text-lg mb-1">Urdu</h4>
+                    <p class="text-slate-500 text-sm">Comprehensive poetry & prose semantics.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 relative bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1557683316-973673baf926?q=80&w=2000&auto=format&fit=crop');">
+        <div class="absolute inset-0 bg-gradient-to-r from-brand-900/90 to-slate-900/95"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Stream Specific Targets</h2>
+                <p class="text-brand-100 text-lg">Specialized pathways for Senior Secondary High School modules.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass p-8 rounded-2xl text-white hover:scale-[1.02] transition duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="bg-white/20 w-12 h-12 rounded-xl flex items-center justify-center mb-6">
+                            <i data-lucide="dna" class="w-6 h-6 text-brand-200"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2">Biology</h3>
+                        <p class="text-slate-100/80 text-sm leading-relaxed">Botany modules, Zoology setups, human anatomy frameworks and medical entrance level prep.</p>
+                    </div>
+                    <button class="mt-8 w-full py-3 bg-white hover:bg-brand-50 text-slate-900 font-semibold rounded-xl transition">Enter Stream</button>
+                </div>
+
+                <div class="glass p-8 rounded-2xl text-white hover:scale-[1.02] transition duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="bg-white/20 w-12 h-12 rounded-xl flex items-center justify-center mb-6">
+                            <i data-lucide="trending-up" class="w-6 h-6 text-brand-200"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2">Commerce</h3>
+                        <p class="text-slate-100/80 text-sm leading-relaxed">Accountancy Ledgers, Business configurations, Macro/Micro economics assessments.</p>
+                    </div>
+                    <button class="mt-8 w-full py-3 bg-white hover:bg-brand-50 text-slate-900 font-semibold rounded-xl transition">Enter Stream</button>
+                </div>
+
+                <div class="glass p-8 rounded-2xl text-white hover:scale-[1.02] transition duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="bg-white/20 w-12 h-12 rounded-xl flex items-center justify-center mb-6">
+                            <i data-lucide="calculator" class="w-6 h-6 text-brand-200"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2">Mathematics</h3>
+                        <p class="text-slate-100/80 text-sm leading-relaxed">Engineering entrance mock problems, matrices transformations, complex vector mechanics.</p>
+                    </div>
+                    <button class="mt-8 w-full py-3 bg-white hover:bg-brand-50 text-slate-900 font-semibold rounded-xl transition">Enter Stream</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="py-20 bg-white scroll-mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">Engineered For Student Success</h2>
+                <p class="text-slate-500 text-lg">Powerful systems structured to turn tests into an actionable roadmap toward stellar grade points.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 space-y-4">
+                    <div class="w-12 h-12 bg-brand-50 rounded-xl text-brand-600 flex items-center justify-center">
+                        <i data-lucide="hourglass" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900">Timed Quizzes</h4>
+                    <p class="text-slate-500 text-sm leading-relaxed">Simulate authentic high-stakes pressure environment with configurable countdown clocks tailored per section.</p>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 space-y-4">
+                    <div class="w-12 h-12 bg-brand-50 rounded-xl text-brand-600 flex items-center justify-center">
+                        <i data-lucide="zap" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900">Instant Results</h4>
+                    <p class="text-slate-500 text-sm leading-relaxed">No waiting thresholds. Real-time scores metrics backed by complete logic breakdowns of right vs wrong choices.</p>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 space-y-4">
+                    <div class="w-12 h-12 bg-brand-50 rounded-xl text-brand-600 flex items-center justify-center">
+                        <i data-lucide="bar-chart-3" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900">Performance Tracking</h4>
+                    <p class="text-slate-500 text-sm leading-relaxed">Personal dashboards showing progression analytics over time, pointing out subjects needing attention.</p>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 space-y-4">
+                    <div class="w-12 h-12 bg-brand-50 rounded-xl text-brand-600 flex items-center justify-center">
+                        <i data-lucide="trophy" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900">Leaderboard</h4>
+                    <p class="text-slate-500 text-sm leading-relaxed">Gamified ranking environments to spark friendly school peer competitive drives and active participation rewards.</p>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 space-y-4">
+                    <div class="w-12 h-12 bg-brand-50 rounded-xl text-brand-600 flex items-center justify-center">
+                        <i data-lucide="smartphone" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900">Mobile Friendly</h4>
+                    <p class="text-slate-500 text-sm leading-relaxed">Practice fluidly on-the-go. Fully optimized layouts tailored carefully for both Android and iOS devices.</p>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-gradient-to-br from-brand-600 to-brand-700 text-white flex flex-col justify-between">
+                    <h4 class="text-xl font-semibold">Ready to excel in your academics?</h4>
+                    <a href="#" class="mt-6 bg-white text-brand-700 hover:bg-brand-50 font-medium py-3 px-4 text-center rounded-xl transition shadow-md">Create Free Account</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-brand-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-8 text-center">
+                <div class="space-y-2">
+                    <p class="text-4xl sm:text-5xl font-black text-brand-400">5000+</p>
+                    <p class="text-brand-100/80 font-medium text-sm sm:text-base uppercase tracking-wider">Active Students</p>
+                </div>
+                <div class="space-y-2">
+                    <p class="text-4xl sm:text-5xl font-black text-brand-400">1000+</p>
+                    <p class="text-brand-100/80 font-medium text-sm sm:text-base uppercase tracking-wider">Curated Quizzes</p>
+                </div>
+                <div class="col-span-2 md:col-span-1 space-y-2">
+                    <p class="text-4xl sm:text-5xl font-black text-brand-400">50+</p>
+                    <p class="text-brand-100/80 font-medium text-sm sm:text-base uppercase tracking-wider">Subjects Covered</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-slate-50" id="about">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">Loved By Students & Teachers</h2>
+                <p class="text-slate-500 text-lg">Hear real success experiences from the actual people scoring high across test sets.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200/60 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex text-amber-400 gap-1">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <p class="text-slate-600 text-sm leading-relaxed italic">"The subject-wise question categorization helped me isolate my weak points in 12th Physics. The interface is clean and fun."</p>
+                    </div>
+                    <div class="flex items-center gap-3 mt-6 pt-6 border-t border-slate-100">
+                        <div class="w-10 h-10 rounded-full bg-brand-100 font-bold text-brand-700 flex items-center justify-center text-sm">AH</div>
+                        <div>
+                            <h5 class="font-bold text-slate-900 text-sm">Aisha Hamdan</h5>
+                            <p class="text-xs text-slate-400">12th Grade Student</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200/60 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex text-amber-400 gap-1">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <p class="text-slate-600 text-sm leading-relaxed italic">"As a school teacher, I recommend Quiz Master to my students for homework revisions. Instant analytics save massive feedback hours."</p>
+                    </div>
+                    <div class="flex items-center gap-3 mt-6 pt-6 border-t border-slate-100">
+                        <div class="w-10 h-10 rounded-full bg-brand-100 font-bold text-brand-700 flex items-center justify-center text-sm">RK</div>
+                        <div>
+                            <h5 class="font-bold text-slate-900 text-sm">Rahul Kumar</h5>
+                            <p class="text-xs text-slate-400">High School Educator</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200/60 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex text-amber-400 gap-1">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <p class="text-slate-600 text-sm leading-relaxed italic">"The timed-test layout builds incredible mental agility. It drastically lowered my panic levels during my actual 10th Board exam."</p>
+                    </div>
+                    <div class="flex items-center gap-3 mt-6 pt-6 border-t border-slate-100">
+                        <div class="w-10 h-10 rounded-full bg-brand-100 font-bold text-brand-700 flex items-center justify-center text-sm">ZN</div>
+                        <div>
+                            <h5 class="font-bold text-slate-900 text-sm">Zainab Niazi</h5>
+                            <p class="text-xs text-slate-400">10th Grade Student</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="bg-slate-900 text-slate-400 pt-16 pb-8 border-t border-slate-800 scroll-mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+            
+            <div class="space-y-4">
+                <div class="flex items-center gap-2">
+                    <div class="bg-brand-600 p-2 rounded-lg text-white">
+                        <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                    </div>
+                    <span class="text-xl font-bold text-white tracking-tight">Quiz<span class="text-brand-500">Master</span></span>
+                </div>
+                <p class="text-sm leading-relaxed text-slate-400">
+                    Making school conceptual learning adaptive, fun, interactive, and metrics-driven for high-performing students worldwide.
+                </p>
+            </div>
+
+            <div class="space-y-4">
+                <h4 class="text-white font-semibold tracking-wider text-sm uppercase">Quick Links</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#" class="hover:text-brand-400 transition">Home Base</a></li>
+                    <li><a href="#about" class="hover:text-brand-400 transition">About System</a></li>
+                    <li><a href="#features" class="hover:text-brand-400 transition">Platform Features</a></li>
+                    <li><a href="#classes" class="hover:text-brand-400 transition">Mock Directory</a></li>
+                </ul>
+            </div>
+
+            <div class="space-y-4">
+                <h4 class="text-white font-semibold tracking-wider text-sm uppercase">Contact Information</h4>
+                <ul class="space-y-2 text-sm">
+                    <li class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-brand-500"></i> support@quizmaster.com</li>
+                    <li class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-brand-500"></i> +1 (555) 234-5678</li>
+                    <li class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-brand-500"></i> Education Lane, Academic Block</li>
+                </ul>
+            </div>
+
+            <div class="space-y-4">
+                <h4 class="text-white font-semibold tracking-wider text-sm uppercase">Follow Us</h4>
+                <p class="text-xs text-slate-500">Stay updated with newly introduced board mock papers.</p>
+                <div class="flex gap-3">
+                    <a href="#" class="w-10 h-10 bg-slate-800 rounded-xl flex items-center justify-center hover:bg-brand-600 hover:text-white transition shadow-sm"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+                    <a href="#" class="w-10 h-10 bg-slate-800 rounded-xl flex items-center justify-center hover:bg-brand-600 hover:text-white transition shadow-sm"><i data-lucide="twitter" class="w-4 h-4"></i></a>
+                    <a href="#" class="w-10 h-10 bg-slate-800 rounded-xl flex items-center justify-center hover:bg-brand-600 hover:text-white transition shadow-sm"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+                    <a href="#" class="w-10 h-10 bg-slate-800 rounded-xl flex items-center justify-center hover:bg-brand-600 hover:text-white transition shadow-sm"><i data-lucide="linkedin" class="w-4 h-4"></i></a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 border-t border-slate-800 text-center text-xs text-slate-500">
+            &copy; 2026 Quiz Master. All rights reserved. Built for school excellence.
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
